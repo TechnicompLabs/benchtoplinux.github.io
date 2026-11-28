@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Benchtop Linux is a noncommercial, open-source workstation distribution built on openSUSE Tumbleweed and derived from Aeon. Explore its release policy, system design, and alpha builds.">
+  <title>Benchtop Linux | A Linux workstation for technical work</title>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="assets/benchtop.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="frame nav-row">
+  <a href="./" class="brand"><img src="assets/mark.png" width="38" height="38" alt="">Benchtop Linux</a>
+  <nav aria-label="Main navigation"><a href="#architecture">Architecture</a><a href="workstation.html">Workstation guide</a><a href="#alpha">Alpha builds</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="hero">
+  <div class="frame hero-grid">
+    <div class="intro"><p class="label">Technicomp Labs · Alpha</p>
+      <h1>Benchtop Linux</h1>
+      <p class="tag">The operating system for the technical workbench.</p>
+      <p class="intro-copy">A Linux workstation derived from openSUSE Aeon. Its compilers and libraries follow Tumbleweed. Its kernel and desktop follow their own stabilization policies.</p>
+      <div class="actions"><a class="primary" href="#alpha">Find an alpha build</a><a class="quiet" href="workstation.html">Read the workstation guide</a></div>
+    </div>
+    <figure class="schematic" aria-labelledby="stack-caption">
+      <figcaption id="stack-caption">Workstation architecture</figcaption>
+      <dl class="stack">
+        <div><dt>Projects</dt><dd>Language environments, containers, VMs</dd></div>
+        <div><dt>User account</dt><dd>Flatpak, AppImage, Homebrew</dd></div>
+        <div><dt>System image</dt><dd>Blueprint desktop, drivers, services</dd></div>
+        <div><dt>Foundation</dt><dd>Transactional snapshots on Btrfs</dd></div>
+      </dl>
+    </figure>
+  </div>
+</section>
+<section class="frame section" id="architecture">
+  <div class="section-intro"><p class="label">Architecture</p><h2>A rolling workstation with a recoverable base</h2></div>
+  <div class="columns">
+    <article><h3>Update by snapshot</h3><p>System updates produce a new snapshot. An earlier snapshot remains available for rollback if a change disrupts the machine.</p></article>
+    <article><h3>Stabilize the desktop</h3><p>The default kernel is an LTS release. Blueprint follows the preceding upstream-supported GNOME release, with extensions and defaults maintained together.</p></article>
+    <article><h3>Keep projects independent</h3><p>Graphical applications and additional tools live in the user account. A project that needs its own mutable Linux system can use a container or a virtual machine.</p></article>
+  </div>
+</section>
+<section class="band">
+  <div class="frame band-grid">
+    <div><p class="label">The Blueprint Environment</p><h2>A desktop that stays responsive under load</h2></div>
+    <div><p>A long compile, an active virtual machine, or a large write can compete with the person at the keyboard. Benchtop’s scheduling, memory, storage, and audio policies give interactive workloads priority.</p><a class="link" href="workstation.html#desktop">Desktop and performance policy</a></div>
+  </div>
+</section>
+<section class="frame section alpha" id="alpha">
+  <div><p class="label">Development release</p><h2>Alpha builds</h2><p>The openSUSE Build Service publishes the image builds. The x86-64 download directory lists each compressed image with its SHA-256 checksum and detached signature. The image repository documents the self-installing USB medium and the installer it uses.</p></div>
+  <div class="resources">
+    <a href="https://download.opensuse.org/pub/opensuse/repositories/home:/technicomp:/benchtop:/images/openSUSE_Tumbleweed/"><b>Browse image builds</b><small>openSUSE download directory</small></a>
+    <a href="https://github.com/TechnicompLabs/benchtop-image"><b>Image documentation</b><small>Media, boot options, and installation behavior</small></a>
+    <a href="https://github.com/TechnicompLabs/benchtop-installer"><b>Installer development</b><small>Installer sources and testing status</small></a>
+  </div>
+</section>
+</main>
+<footer><div class="frame footer-row"><div><strong>Benchtop Linux</strong><p>A noncommercial open-source project of <a href="https://technicomplabs.io/">Technicomp Labs</a>.</p></div><nav aria-label="Project resources"><a href="https://github.com/TechnicompLabs">Source repositories</a><a href="https://github.com/pauldmartinphd/benchtop-linux-notebook">Development notebook</a></nav></div></footer>
+</body></html>
