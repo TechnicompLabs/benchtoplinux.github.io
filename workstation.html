@@ -15,29 +15,79 @@
   <nav aria-label="Main navigation"><a href="index.html#architecture">Architecture</a><a href="workstation.html" aria-current="page">Workstation guide</a><a href="index.html#alpha">Alpha builds</a></nav>
 </div></header>
 <main id="main" tabindex="-1">
-  <header class="guide-head"><div class="frame"><p class="label">Benchtop Linux</p><h1>Workstation guide</h1><p>How the distribution is assembled, where to install software, and which systems it targets.</p></div></header>
+  <header class="guide-head"><div class="frame"><p class="label">Benchtop Linux</p><h1>Workstation guide</h1><p>Choose where to install tools, learn how Blueprint handles desktop work, and check the hardware and installation options.</p></div></header>
   <div class="frame guide-grid">
-    <nav class="contents" aria-label="On this page"><a href="#system">System image</a><a href="#software">Installing software</a><a href="#desktop">Blueprint desktop</a><a href="#workloads">Workloads</a><a href="#hardware">Hardware</a></nav>
+    <nav class="contents" aria-label="On this page">
+      <a href="#system">Releases and updates</a>
+      <a href="#software">Installing software</a>
+      <a href="#desktop">Blueprint desktop</a>
+      <a href="#workloads">At the workbench</a>
+      <a href="#hardware">Hardware targets</a>
+      <a href="#installation">Trying the alpha</a>
+    </nav>
     <article class="guide">
-      <section id="system"><h2>System image and updates</h2><p>Benchtop builds on the openSUSE Aeon image model and the transactional infrastructure shared with MicroOS. Most system libraries, firmware, graphics components, and development tools follow Tumbleweed. The LTS kernel is the default. A current kernel is available for hardware that needs newer support.</p><p>Drivers, privileged services, permissions, and desktop integration belong in the base image. Updates take effect through Btrfs snapshots. The running system remains available while an update is prepared, and a previous snapshot provides a recovery point.</p><a href="https://github.com/TechnicompLabs/benchtop-image">Image definition</a></section>
-      <section id="software"><h2>Installing software</h2><dl class="guide-list">
-        <div><dt>Graphical applications</dt><dd>GNOME Software installs Flatpaks from Flathub into the user’s account. Its AppImage backend integrates applications from AppImageHub, with files under <code>~/Applications/</code> and launchers in the desktop.</dd></div>
-        <div><dt>Command-line tools</dt><dd>Homebrew adds tools and alternate toolchain versions to the user’s profile. Language-specific dependencies stay with the project that declares them.</dd></div>
-        <div><dt>Isolated environments</dt><dd>Containers and virtual machines provide mutable Linux systems for projects with their own package or service requirements.</dd></div>
-        <div><dt>Optional system sets</dt><dd>The project defines optional patterns for programming languages and for remote administration and servers. The package definitions identify what each set includes.</dd></div>
-      </dl><a href="https://github.com/TechnicompLabs/benchtop-patterns">Package patterns and optional sets</a></section>
-      <section id="desktop"><h2>The Blueprint Environment</h2><p>Blueprint combines GNOME with a maintained set of extensions, defaults, and operating-system settings. Blueprint Shell is the GNOME Shell portion of that environment. The desktop follows the preceding upstream-supported GNOME release so its extensions and behavior can be tested together.</p><p>Interactive latency takes priority when a background workload competes for CPU, memory, or storage. Professional audio also depends on predictable scheduling. The system supplies the resource limits, permissions, and PipeWire integration for that work.</p><a href="https://github.com/TechnicompLabs/benchtop-settings">Workstation settings</a></section>
-      <section id="workloads"><h2>Workloads</h2><p>The distribution supplies system-level integration for development, local inference, scientific computing, KVM/QEMU virtualization, and administration. It also supports tools for binary inspection, embedded development, electronics, and digital forensics.</p><p>Graphics acceleration, controller support, audio configuration, and hardware video acceleration support gaming and media production. The package patterns document which system tools are included. Users choose their applications separately.</p></section>
-      <section id="hardware"><h2>Hardware targets</h2><p>Benchtop targets x86 and ARM workstations. For x86, the design and test baseline is:</p>
-      <table><caption>x86 workstation baseline</caption><tbody>
-        <tr><th scope="row">Processor</th><td>x86-64-v3, 4 cores and 8 threads or more</td></tr>
-        <tr><th scope="row">Memory</th><td>16 GB minimum, 32 GB or more recommended</td></tr>
-        <tr><th scope="row">Storage</th><td>1 TB SSD capacity</td></tr>
-        <tr><th scope="row">Display</th><td>1920 × 1080 or higher</td></tr>
-        <tr><th scope="row">Graphics</th><td>Hardware acceleration for GNOME on Wayland</td></tr>
-      </tbody></table>
-      <p>The x86 image follows Tumbleweed’s instruction-set baseline, so some older processors can boot it. The table describes the support target. ARM has a separate architecture baseline. Virtual machines, model weights, and large datasets can require substantially more memory or storage.</p>
-      <p>Hardware integration includes ASUS laptop controls, OpenRGB support, Microsoft Surface hardware, and T2-based Macs. Support for a hardware family depends on the particular machine and components.</p></section>
+      <section id="system">
+        <h2>Releases and updates</h2>
+        <p>Benchtop derives from openSUSE Aeon. It uses the transactional infrastructure shared with MicroOS and builds its image from a Tumbleweed snapshot tested by openQA. Compilers, language runtimes, firmware, and graphics libraries follow that rolling base.</p>
+        <p>The release policy specifies an LTS kernel for everyday use and a current kernel for hardware that needs a newer driver. Both branches carry Benchtop’s hardware-support patches. Blueprint targets GNOME’s old stable branch, the previous major release that upstream still supports. When upstream support for that branch ends, Blueprint moves forward. Flatpaks update independently of the desktop.</p>
+        <p>A system update prepares a Btrfs snapshot while you continue working. Restart to use it. If the first boot fails its health checks, Benchtop selects the newest snapshot that passed for the next boot. You decide when to restart.</p>
+        <p><a href="https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/System%20Core/Boot%20and%20Init.md">Boot and recovery notes</a> · <a href="#installation">Current alpha configuration</a></p>
+      </section>
+      <section id="software">
+        <h2>Where to install software</h2>
+        <p>The image supplies the drivers, desktop, privileged services, and common toolchains. You can add an application, pin a compiler, or build against another distribution without changing the host package set.</p>
+        <dl class="guide-list">
+          <div><dt>Desktop applications</dt><dd>Open GNOME Software to install a Flatpak. The image sets up Flathub in your own account at first login, and GNOME Software also installs <code>.flatpakref</code> files opened from the web. Applications you remove stay removed.</dd></div>
+          <div><dt>AppImages</dt><dd>The AppImageHub workflow uses the same GNOME Software interface. Its backend places the executable in <code>~/Applications/</code> and creates a launcher in <code>~/.local/share/applications/</code>. Updating the app keeps its launcher working. Uninstalling removes both.</dd></div>
+          <div><dt>Command-line tools</dt><dd>The image includes the <code>brew</code> command. The first time you run it, it sets up Homebrew under your home directory without sudo. You can then run <code>brew install</code> with a formula name. New tools appear on your path at the next login, or immediately if you follow the shell instructions printed by Homebrew.</dd></div>
+          <div><dt>Project dependencies</dt><dd>Use a Python virtual environment, Cargo, npm, or the project’s own package manager for its libraries. Keep pinned versions with the source so two projects can use different versions on the same workstation.</dd></div>
+          <div><dt>Another operating environment</dt><dd>Use Podman or Distrobox when you need a mutable distribution userspace. Use a KVM/QEMU virtual machine when you need an independent kernel or a different operating system.</dd></div>
+        </dl>
+        <p><a href="https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/System%20Core/Pre-Packaged%20Environment.md">Application management design</a> · <a href="https://github.com/TechnicompLabs/benchtop-settings">Settings shipped in the image</a></p>
+      </section>
+      <section id="desktop">
+        <h2>The Blueprint Environment</h2>
+        <p>Blueprint brings GNOME, its extensions, application themes, and workstation settings together. Blueprint Shell is the GNOME Shell layer. When you change focus, its Focus Priority extension reports the new foreground application to System76 Scheduler. The aim is to keep typing, scrolling, and switching windows responsive during jobs such as an all-core compile.</p>
+        <p>The light and dark styles pair a desktop background with GTK and Qt themes. Benchtop Theme Switcher follows the system style setting. Some applications pick up a change immediately and others use it the next time they start.</p>
+        <figure class="backgrounds">
+          <div><img src="assets/tc-benchtop-l.png" width="3840" height="2400" alt="Benchtop light desktop background" loading="lazy"><img src="assets/tc-benchtop-d.png" width="3840" height="2400" alt="Benchtop dark desktop background" loading="lazy"></div>
+          <figcaption>The default background pair from the <a href="https://github.com/TechnicompLabs/benchtop-branding">Benchtop branding package</a>.</figcaption>
+        </figure>
+        <p>On a machine with an enrolled fingerprint, the first login uses your password to unlock the login keyring. After login, you can use your fingerprint for screen unlock and administrator prompts. The notebook records this behavior on the SilverSurfer laptop.</p>
+        <p><a href="https://github.com/TechnicompLabs/benchtop-scheduler">Focus Priority and scheduler</a> · <a href="https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/UX%20and%20Desktop/GNOME%20Configuration.md">Desktop behavior</a> · <a href="https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/Performance/Benchmarking.md">Responsiveness test plan</a></p>
+      </section>
+      <section id="workloads">
+        <h2>At the workbench</h2>
+        <dl class="guide-list">
+          <div><dt>Build software and run experiments</dt><dd>GCC and native build tools support work on the host. The optional language package set adds Clang and additional compilers and interpreters. For local inference and scientific computing, keep model weights, datasets, and language libraries in your own workspace.</dd></div>
+          <div><dt>Run a lab and inspect systems</dt><dd>Use containers or virtual machines for test systems. The optional administration set adds Cockpit, file services, and infrastructure tools. Packet captures, debuggers, and filesystem inspection tools support diagnosis and digital forensics.</dd></div>
+          <div><dt>Work on electronics</dt><dd>A serial console gives access to board diagnostics. Tools such as OpenOCD and sigrok-cli connect the workstation to debug probes and logic analyzers. Device permissions and hardware integration belong in the system image.</dd></div>
+          <div><dt>Record audio, edit media, and play games</dt><dd>PipeWire supplies JACK-compatible audio routing. The system provides real-time scheduling support for audio clients, hardware-accelerated video, and controller integration. Choose your audio workstation, editor, or games in your own account.</dd></div>
+        </dl>
+        <p><a href="https://github.com/TechnicompLabs/benchtop-patterns">Base and optional package lists</a> · <a href="https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/System%20Core/Audio.md">PipeWire and professional audio notes</a></p>
+      </section>
+      <section id="hardware">
+        <h2>Hardware targets</h2>
+        <p>The workstation design targets both x86-64 and 64-bit ARM. For either platform, allow 16 GB of RAM, preferably 32 GB or more, a 1920 × 1080 display, and accelerated graphics for GNOME on Wayland. The workstation sizing target is a 1 TB SSD to leave room for projects, virtual machines, and model weights. The installer project documents support for disks from 120 GB.</p>
+        <dl class="guide-list">
+          <div><dt>x86-64</dt><dd>The design and test baseline is an x86-64-v3 processor with at least four cores and eight threads. The self-installing USB image boots with UEFI.</dd></div>
+          <div><dt>ARM</dt><dd>The target is ARMv8.2-A or later, with at least four cores and preferably eight, UEFI, and upstream Linux and Mesa support. Apple Silicon is a separate integration target through the Asahi Linux project.</dd></div>
+        </dl>
+        <p>The hardware work also covers ASUS laptop controls, lighting devices, Microsoft Surface systems, and Intel Macs with the T2 chip. Check the relevant driver and device notes for the model you intend to use.</p>
+        <p><a href="https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/System%20Core/Drivers%20and%20Firmware.md">Drivers and firmware notes</a></p>
+      </section>
+      <section id="installation">
+        <h2>Trying the alpha</h2>
+        <p>In the November 2026 x86-64 alpha, Tumbleweed supplies <code>kernel-default</code> and the GNOME packages. The image includes the per-user Flatpak and Homebrew workflows. Work continues on the custom kernels, the GNOME old-stable policy, and the AppImageHub backend.</p>
+        <ol>
+          <li>Choose the x86-64 self-installing image in the <a href="https://download.opensuse.org/pub/opensuse/repositories/home:/technicomp:/benchtop:/images/openSUSE_Tumbleweed/">openSUSE download directory</a>. The compressed image has a matching SHA-256 checksum and detached signature.</li>
+          <li>Verify the download, write the disk image to a spare USB stick, and boot it in UEFI mode. Writing the image replaces the contents of the stick.</li>
+          <li>At the login screen, choose <strong>Create User</strong> to run a live session, or <strong>Install Benchtop</strong> to run tik. Accounts created on the stick are copied to computers installed from it.</li>
+          <li>For a disk installation, check the target before confirming. The installer replaces its contents and creates an encrypted Btrfs system. It offers optional programming-language and remote-administration package sets, which it downloads during installation.</li>
+        </ol>
+        <p>A network installer based on Agama is in development. Its product definition and settings profile select the Benchtop packages and released Tumbleweed repositories. The tik USB image remains the documented installation path while Agama is tested.</p>
+        <p><a href="https://github.com/TechnicompLabs/benchtop-image">USB image documentation</a> · <a href="https://github.com/TechnicompLabs/benchtop-installer">Installer sources</a> · <a href="https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/Build%20Log/README.md">Dated build log</a></p>
+      </section>
     </article>
   </div>
 </main>

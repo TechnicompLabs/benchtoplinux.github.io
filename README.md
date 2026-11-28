@@ -2,7 +2,7 @@
 
 Static website for benchtoplinux.org. Open index.html to preview it locally. GitHub Pages can serve the repository root directly. The CNAME sets the custom domain and .nojekyll selects plain static hosting.
 
-The distribution mark comes from [Technicomp Labs’ Benchtop branding package](https://github.com/TechnicompLabs/benchtop-branding) under CC BY-SA 4.0. Its license is in assets/COPYING.artwork.txt.
+The distribution mark and the original light and dark desktop backgrounds come from [Technicomp Labs’ Benchtop branding package](https://github.com/TechnicompLabs/benchtop-branding) under CC BY-SA 4.0. Its license is in assets/COPYING.artwork.txt.
 
 ## Connect the folder to GitHub
 

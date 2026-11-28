@@ -17,11 +17,11 @@
 <main id="main" tabindex="-1">
 <section class="hero">
   <div class="frame hero-grid">
-    <div class="intro"><p class="label">Technicomp Labs · Alpha</p>
+    <div class="intro"><p class="label">Technicomp Labs</p>
       <h1>Benchtop Linux</h1>
       <p class="tag">The operating system for the technical workbench.</p>
-      <p class="intro-copy">A Linux workstation derived from openSUSE Aeon. Its compilers and libraries follow Tumbleweed. Its kernel and desktop follow their own stabilization policies.</p>
-      <div class="actions"><a class="primary" href="#alpha">Find an alpha build</a><a class="quiet" href="workstation.html">Read the workstation guide</a></div>
+      <p class="intro-copy">A workstation for writing software, running local models, and working with hardware. Compilers and libraries follow openSUSE Tumbleweed. The release policy pairs an LTS kernel with a GNOME desktop that has had a release cycle to settle.</p>
+      <div class="actions"><a class="primary" href="workstation.html">Read the workstation guide</a><a class="quiet" href="#alpha">Find an alpha build</a></div>
     </div>
     <figure class="schematic" aria-labelledby="stack-caption">
       <figcaption id="stack-caption">Workstation architecture</figcaption>
@@ -38,22 +38,22 @@
   <div class="section-intro"><p class="label">Architecture</p><h2>A rolling workstation with a recoverable base</h2></div>
   <div class="columns">
     <article><h3>Update by snapshot</h3><p>System updates produce a new snapshot. An earlier snapshot remains available for rollback if a change disrupts the machine.</p></article>
-    <article><h3>Stabilize the desktop</h3><p>The default kernel is an LTS release. Blueprint follows the preceding upstream-supported GNOME release, with extensions and defaults maintained together.</p></article>
-    <article><h3>Keep projects independent</h3><p>Graphical applications and additional tools live in the user account. A project that needs its own mutable Linux system can use a container or a virtual machine.</p></article>
+    <article><h3>Choose a kernel for the hardware</h3><p>The release policy specifies an LTS kernel by default and a current kernel for devices that need newer drivers. Both use Benchtop’s hardware-support patches.</p></article>
+    <article><h3>Keep projects independent</h3><p>The image includes GNOME Software with Flatpak and a per-user Homebrew setup. A project that needs another distribution can run in a container. A project that needs another kernel can run in a virtual machine.</p></article>
   </div>
 </section>
 <section class="band">
   <div class="frame band-grid">
-    <div><p class="label">The Blueprint Environment</p><h2>A desktop that stays responsive under load</h2></div>
-    <div><p>A long compile, an active virtual machine, or a large write can compete with the person at the keyboard. Benchtop’s scheduling, memory, storage, and audio policies give interactive workloads priority.</p><a class="link" href="workstation.html#desktop">Desktop and performance policy</a></div>
+    <div><p class="label">The Blueprint Environment</p><h2>What happens when you switch windows?</h2></div>
+    <div><p>A compile can keep every CPU core busy while you edit the next file. When you switch to the editor, the Benchtop Focus Priority extension tells System76 Scheduler which application now has your attention. Blueprint also coordinates appearance and window behavior across the desktop.</p><a class="link" href="workstation.html#desktop">Desktop and performance policy</a></div>
   </div>
 </section>
 <section class="frame section alpha" id="alpha">
-  <div><p class="label">Development release</p><h2>Alpha builds</h2><p>The openSUSE Build Service publishes the image builds. The x86-64 download directory lists each compressed image with its SHA-256 checksum and detached signature. The image repository documents the self-installing USB medium and the installer it uses.</p></div>
+  <div><p class="label">Development release</p><h2>Alpha builds</h2><p>The November 2026 x86-64 image uses the tik installer. It includes the Flatpak workflow and the <code>brew</code> command. The custom kernels, GNOME old-stable policy, and AppImageHub integration described in the workstation guide are release targets. A network installer based on Agama is in development.</p><p>The openSUSE Build Service publishes the compressed USB image with its SHA-256 checksum and detached signature. <a href="workstation.html#installation">Read the USB installation notes</a> before choosing a target disk.</p></div>
   <div class="resources">
     <a href="https://download.opensuse.org/pub/opensuse/repositories/home:/technicomp:/benchtop:/images/openSUSE_Tumbleweed/"><b>Browse image builds</b><small>openSUSE download directory</small></a>
     <a href="https://github.com/TechnicompLabs/benchtop-image"><b>Image documentation</b><small>Media, boot options, and installation behavior</small></a>
-    <a href="https://github.com/TechnicompLabs/benchtop-installer"><b>Installer development</b><small>Installer sources and testing status</small></a>
+    <a href="https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/Build%20Log/README.md"><b>Development log</b><small>Dated build changes and test results</small></a>
   </div>
 </section>
 </main>
