@@ -29,17 +29,17 @@
       <section id="system">
         <h2>Releases and updates</h2>
         <p>Benchtop derives from openSUSE Aeon. It uses the transactional infrastructure shared with MicroOS and builds its image from a Tumbleweed snapshot tested by openQA. Compilers, language runtimes, firmware, and graphics libraries follow that rolling base.</p>
-        <p>The November alpha ships Tumbleweed’s <code>kernel-default</code>. Benchtop plans to maintain an LTS kernel and a current kernel for newer hardware, with hardware-support patches for both. Blueprint targets GNOME’s old stable branch, the previous major release that upstream still supports. When upstream support for that branch ends, Blueprint moves forward. Flatpaks update independently of the desktop.</p>
+        <p>The alpha ships Tumbleweed’s <code>kernel-default</code>. Benchtop plans to maintain an LTS kernel and a current kernel for newer hardware, with hardware-support patches for both. Blueprint targets GNOME’s old stable branch, the previous major release that upstream still supports. When upstream support for that branch ends, Blueprint moves forward. Flatpaks update independently of the desktop.</p>
         <p>An update prepares a new snapshot while you work. Restart when you want to use it. If the first boot fails its health checks, Benchtop selects the newest snapshot that passed for the next boot.</p>
         <p><a href="https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/System%20Core/Boot%20and%20Init.md">Boot and recovery notes</a> · <a href="#installation">Current alpha configuration</a></p>
       </section>
       <section id="software">
         <h2>Where to install software</h2>
-        <p>The image provides the desktop and the drivers it needs. Install additional tools in your own account or in a project environment.</p>
+        <p>The system provides the desktop and the drivers it needs. Install additional tools in your own account or in a project environment.</p>
         <dl class="guide-list">
-          <div><dt>Desktop applications</dt><dd>Open GNOME Software to install a Flatpak. The image sets up Flathub in your own account at first login, and GNOME Software also installs <code>.flatpakref</code> files opened from the web. Applications you remove stay removed.</dd></div>
+          <div><dt>Desktop applications</dt><dd>Open GNOME Software to install a Flatpak. The system sets up Flathub in your own account at first login, and GNOME Software also installs <code>.flatpakref</code> files opened from the web. Applications you remove stay removed.</dd></div>
           <div><dt>AppImages (planned)</dt><dd>Benchtop is developing an AppImageHub backend for GNOME Software. The design places each executable in <code>~/Applications/</code> and its launcher in <code>~/.local/share/applications/</code>. The backend would preserve the launcher during updates and remove both files on uninstall.</dd></div>
-          <div><dt>Command-line tools</dt><dd>The image includes the <code>brew</code> command. The first time you run it, it sets up Homebrew under your home directory without sudo. You can then run <code>brew install</code> with a formula name. New tools appear on your path at the next login, or immediately if you follow the shell instructions printed by Homebrew.</dd></div>
+          <div><dt>Command-line tools</dt><dd>The system includes the <code>brew</code> command. The first time you run it, it sets up Homebrew under your home directory without sudo. You can then run <code>brew install</code> with a formula name. New tools appear on your path at the next login, or immediately if you follow the shell instructions printed by Homebrew.</dd></div>
           <div><dt>Project dependencies</dt><dd>Use a Python virtual environment, Cargo, npm, or the project’s own package manager for its libraries. Keep pinned versions with the source so two projects can use different versions on the same workstation.</dd></div>
           <div><dt>Another operating environment</dt><dd>Use Podman or Distrobox when you need a mutable distribution userspace. Use a KVM/QEMU virtual machine when you need an independent kernel or a different operating system.</dd></div>
         </dl>
@@ -62,7 +62,7 @@
           <div><dt>Build software and run experiments</dt><dd>GCC and native build tools support work on the host. The optional language package set adds Clang and additional compilers and interpreters. For local inference and scientific computing, keep model weights, datasets, and language libraries in your own workspace.</dd></div>
           <div><dt>Run a lab and inspect systems</dt><dd>Use containers or virtual machines for test systems. The optional administration set adds Cockpit, file services, and infrastructure tools. Packet captures, debuggers, and filesystem inspection tools support diagnosis and digital forensics.</dd></div>
           <div><dt>Work on electronics</dt><dd>A serial console gives access to board diagnostics. Tools such as OpenOCD and sigrok-cli connect the workstation to debug probes and logic analyzers. Device permissions and hardware integration belong in the system image.</dd></div>
-          <div><dt>Multimedia and gaming</dt><dd>PipeWire supplies JACK-compatible audio routing. Audio clients can request real-time scheduling. The image includes video acceleration and game controller support. Install the applications you use in your own account.</dd></div>
+          <div><dt>Multimedia and gaming</dt><dd>PipeWire supplies JACK-compatible audio routing. Audio clients can request real-time scheduling. The system includes video acceleration and game controller support. Install the applications you use in your own account.</dd></div>
         </dl>
         <p><a href="https://github.com/TechnicompLabs/benchtop-patterns">Base and optional package lists</a> · <a href="https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/System%20Core/Audio.md">PipeWire and professional audio notes</a></p>
       </section>
@@ -70,7 +70,7 @@
         <h2>Hardware targets</h2>
         <p>The workstation design targets both x86-64 and 64-bit ARM. Allow at least 16 GB of RAM on either platform. Benchtop recommends 32 GB or more. GNOME on Wayland needs accelerated graphics and a display of at least 1920 × 1080. The x86-64 workstation requires a 256 GB SSD. A 1 TB SSD is recommended for larger projects such as local model hosting.</p>
         <dl class="guide-list">
-          <div><dt>x86-64</dt><dd>The design and test baseline is an x86-64-v3 processor with at least four cores. Eight cores are recommended. The self-installing USB image boots with UEFI.</dd></div>
+          <div><dt>x86-64</dt><dd>The design and test baseline is an x86-64-v3 processor with at least four cores. Eight cores are recommended. The installer and the installed system boot with UEFI.</dd></div>
           <div><dt>ARM</dt><dd>The target is ARMv8.2-A or later, with at least four cores and preferably eight, UEFI, and upstream Linux and Mesa support. Apple Silicon is a separate integration target through the Asahi Linux project.</dd></div>
         </dl>
         <p>The hardware work also covers ASUS laptop controls, lighting devices, Microsoft Surface systems, and Intel Macs with the T2 chip. Check the relevant driver and device notes for the model you intend to use.</p>
@@ -78,15 +78,15 @@
       </section>
       <section id="installation">
         <h2>Trying the alpha</h2>
-        <p>You can try the November x86-64 alpha from a USB stick before installing it.</p>
+        <p>The x86-64 alpha installs over the network. The installer has no live session.</p>
         <ol>
-          <li>Choose the x86-64 self-installing image in the <a href="https://download.opensuse.org/pub/opensuse/repositories/home:/technicomp:/benchtop:/images/openSUSE_Tumbleweed/">openSUSE download directory</a>. The compressed image has a matching SHA-256 checksum and detached signature.</li>
-          <li>Verify the download before writing it to a spare USB stick. Writing the image erases the stick. Boot from it in UEFI mode.</li>
-          <li>At the login screen, choose <strong>Create User</strong> to run a live session, or <strong>Install Benchtop</strong> to run tik. Accounts created on the stick are copied to computers installed from it.</li>
-          <li>For a disk installation, check the target before confirming. The installer replaces its contents and creates an encrypted system. It offers optional programming-language and remote-administration package sets, which it downloads during installation.</li>
+          <li>Download the installer ISO from the <a href="https://download.opensuse.org/repositories/home:/technicomp:/benchtop:/installer/images/iso/">openSUSE download directory</a>. It comes with a SHA-256 checksum file and a signature of that file.</li>
+          <li>Verify the download before writing it to a spare USB stick. Writing the ISO erases the stick. Boot from it in UEFI mode.</li>
+          <li>Connect the computer to a network. The installer is Agama with the Benchtop product. It downloads the packages from the Tumbleweed and Benchtop repositories.</li>
+          <li>Check the target disk before confirming. The installer replaces its contents. Disk encryption is optional, with a password and, if you choose it, the TPM. The software page offers the programming-language and remote-administration package sets.</li>
         </ol>
-        <p>The Agama network installer booted in an emulated UEFI machine on November 28. It recognized the Benchtop repository and resolved the base system and optional packages. The test stopped before installation. Use the tik USB image to try or install the alpha.</p>
-        <p><a href="https://github.com/TechnicompLabs/benchtop-image">USB image documentation</a> · <a href="https://github.com/TechnicompLabs/benchtop-installer">Installer sources</a> · <a href="https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/Build%20Log/README.md">Dated build log</a></p>
+        <p>The installer passed in an emulated UEFI machine with Secure Boot and a TPM in December 2026. It has not yet been tested on physical hardware. The earlier self-installing USB image and its tik installer are retired.</p>
+        <p><a href="https://github.com/TechnicompLabs/benchtop-installer">Installer sources</a> · <a href="https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/Build%20Log/README.md">Dated build log</a></p>
       </section>
     </article>
   </div>

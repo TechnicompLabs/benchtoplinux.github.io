@@ -28,5 +28,5 @@ If the remote repository already exists and is empty, replace the final command 
 ## Editorial follow-up
 
 - Add an unscaled screenshot of a current Blueprint desktop. Record the image build and GNOME version, and use a clean user session with no personal information.
-- Identify the installer image you recommend to first-time testers and its published checksum or signature. The site currently links to the build directory and image documentation.
+- Identify the installer image you recommend to first-time testers and its published checksum or signature. The site currently links to the build directory and the installer's documentation.
 - Supply tested machine models and any model-specific limitations to extend the architecture-level hardware guide.
